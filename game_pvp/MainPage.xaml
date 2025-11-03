@@ -1,0 +1,62 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="game_pvp.MainPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="Бой против монстра">
+
+    <Grid RowDefinitions="Auto,Auto,*" Padding="12" RowSpacing="8">
+
+        <Label Grid.Row="0"
+               Text="Бой против монстра"
+               FontSize="22"
+               HorizontalOptions="Center"
+               TextColor="Gray" />
+
+        <Grid Grid.Row="1" ColumnDefinitions="*,2,*" ColumnSpacing="8">
+
+            <Border Grid.Column="0" BackgroundColor="#F7FFF7" Stroke="Gray" StrokeThickness="1" Padding="10">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="10"/>
+                </Border.StrokeShape>
+                <VerticalStackLayout Spacing="6">
+                    <Label x:Name="PlayerTitle" Text="Игрок" FontAttributes="Bold"/>
+                    <Label x:Name="PlayerHpText" Text="HP: 100 / 100" TextColor="Gray"/>
+                    <ProgressBar x:Name="PlayerHpBar" Progress="1"/>
+                </VerticalStackLayout>
+            </Border>
+
+            <BoxView Grid.Column="1" Color="Gray" />
+
+            <Border Grid.Column="2" BackgroundColor="#FFF7F7" Stroke="Gray" StrokeThickness="1" Padding="10">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="10"/>
+                </Border.StrokeShape>
+                <VerticalStackLayout Spacing="6">
+                    <Label x:Name="MonsterTitle" Text="Монстр" FontAttributes="Bold"/>
+                    <Label x:Name="MonsterHpText" Text="HP: 90 / 90" TextColor="Gray"/>
+                    <ProgressBar x:Name="MonsterHpBar" Progress="1"/>
+                </VerticalStackLayout>
+            </Border>
+        </Grid>
+
+        <Grid Grid.Row="2" RowDefinitions="Auto,*" RowSpacing="8">
+
+            <FlexLayout Direction="Row" JustifyContent="SpaceBetween" AlignItems="Center">
+                <Button x:Name="AttackBtn"  Text="Атаковать"   Clicked="Attack_Clicked"  />
+                <Button x:Name="HealBtn"    Text="Вылечиться"  Clicked="Heal_Clicked"    />
+                <Button x:Name="SpecialBtn" Text="Супер-атака" Clicked="Special_Clicked" />
+                <Button x:Name="NewGameBtn" Text="Новая игра"  Clicked="NewGame_Clicked" />
+            </FlexLayout>
+
+            <Border Grid.Row="1" Stroke="Gray" StrokeThickness="1" Padding="8">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="8"/>
+                </Border.StrokeShape>
+                <ScrollView>
+                    <Label x:Name="LogLabel" Text="Бой начат..." />
+                </ScrollView>
+            </Border>
+        </Grid>
+    </Grid>
+</ContentPage>
